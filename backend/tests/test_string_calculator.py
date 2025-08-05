@@ -33,3 +33,22 @@ class TestStringCalculator:
         """Verify add method exists in StringCalculator class."""
         assert hasattr(self.calculator, 'add')
         assert callable(getattr(self.calculator, 'add'))
+
+    # =============================================================================
+    # ITERATION 1: Basic Functionality
+    # =============================================================================
+    
+    def test_add_should_return_zero_for_empty_string(self):
+        """Empty string should return 0."""
+        result = self.calculator.add("")
+        assert result == 0
+    
+    def test_add_should_handle_single_number(self):
+        """Single number should return that number."""
+        result = self.calculator.add("1")
+        assert result == 1
+    
+    def test_add_should_handle_two_numbers(self):
+        """Two comma-separated numbers should return their sum."""
+        result = self.calculator.add("1,2")
+        assert result == 3
