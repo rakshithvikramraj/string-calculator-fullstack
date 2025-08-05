@@ -85,3 +85,37 @@ class TestStringCalculator:
         """Handle complex mixed comma and newline delimiters."""
         result = self.calculator.add("1,2\n3,4\n5")
         assert result == 15
+
+    # =============================================================================
+    # ITERATION 4: Custom Delimiters
+    # =============================================================================
+    
+    def test_add_should_handle_custom_delimiter(self):
+        """Handle custom delimiter specified with //[delimiter]\\n format."""
+        result = self.calculator.add("//[;]\n1;2;3")
+        assert result == 6
+    
+    def test_add_should_handle_custom_delimiter_with_multiple_numbers(self):
+        """Handle custom delimiter with multiple numbers."""
+        result = self.calculator.add("//[|]\n1|2|3|4|5")
+        assert result == 15
+    
+    def test_add_should_handle_custom_delimiter_with_single_number(self):
+        """Handle custom delimiter with single number."""
+        result = self.calculator.add("//[*]\n5")
+        assert result == 5
+    
+    def test_add_should_still_support_default_delimiters_when_no_custom_delimiter(self):
+        """Ensure backward compatibility with default delimiters."""
+        result = self.calculator.add("1,2\n3")
+        assert result == 6
+    
+    def test_add_should_handle_complex_delimiter_pattern(self):
+        """Handle complex delimiter patterns with bracket notation."""
+        result = self.calculator.add("//[***]\n1***2***3")
+        assert result == 6
+    
+    def test_add_should_handle_delimiter_with_special_characters(self):
+        """Handle delimiters with special regex characters."""
+        result = self.calculator.add("//[.]\n1.2.3")
+        assert result == 6
