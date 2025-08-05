@@ -18,6 +18,7 @@ class StringCalculator:
     # Constants for configuration
     DEFAULT_DELIMITERS = [',', '\n']
     CUSTOM_DELIMITER_PREFIX = "//"
+    MAX_ALLOWED_NUMBER = 1000
     
     def add(self, numbers: str) -> int:
         """
@@ -94,11 +95,13 @@ class StringCalculator:
             return re.split(delimiter, numbers_to_process)
     
     def _parse_numbers(self, number_list: List[str]) -> List[int]:
-        """Parse string list into integers, filtering out empty strings."""
+        """Parse string list into integers, filtering out empty strings and numbers >= 1000."""
         parsed_numbers = []
         for num_str in number_list:
             if self._is_valid_number_string(num_str):
-                parsed_numbers.append(int(num_str.strip()))
+                num = int(num_str.strip())
+                if num < self.MAX_ALLOWED_NUMBER:
+                    parsed_numbers.append(num)
         return parsed_numbers
     
     def _is_valid_number_string(self, num_str: str) -> bool:
