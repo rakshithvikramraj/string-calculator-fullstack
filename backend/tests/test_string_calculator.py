@@ -52,3 +52,17 @@ class TestStringCalculator:
         """Two comma-separated numbers should return their sum."""
         result = self.calculator.add("1,2")
         assert result == 3
+
+    # =============================================================================
+    # ITERATION 2: Unknown Amount of Numbers
+    # =============================================================================
+    
+    def test_add_should_handle_multiple_numbers(self):
+        """Handle multiple comma-separated numbers."""
+        result = self.calculator.add("1,2,3,4,5,6")
+        assert result == 21
+    
+    def test_add_should_handle_many_numbers(self):
+        """Handle many comma-separated numbers."""
+        result = self.calculator.add("1,2,3,4,5,6,7,8,9,10")
+        assert result == 55
