@@ -206,3 +206,37 @@ class TestStringCalculator:
         """Handle multiple delimiters with complex patterns."""
         result = self.calculator.add("//[abc][xyz]\n1abc2xyz3abc4")
         assert result == 10
+    
+    # =============================================================================
+    # ITERATION 9: Advanced Multiple Multi-Character Delimiters & Edge Cases
+    # =============================================================================
+    
+    def test_add_should_handle_multiple_long_delimiters(self):
+        """Handle multiple very long multi-character delimiters."""
+        result = self.calculator.add("//[DELIMITER][SEPARATOR]\n1DELIMITER2SEPARATOR3")
+        assert result == 6
+    
+    def test_add_should_handle_multiple_very_long_delimiters(self):
+        """Handle multiple extremely long delimiters."""
+        result = self.calculator.add("//[VERYLONGDELIMITER][ANOTHERLONGDELIMITER]\n1VERYLONGDELIMITER2ANOTHERLONGDELIMITER3")
+        assert result == 6
+    
+    def test_add_should_handle_multiple_delimiters_with_special_characters(self):
+        """Handle multiple delimiters with special regex characters."""
+        result = self.calculator.add("//[.][+]\n1.2+3")
+        assert result == 6
+    
+    def test_add_should_handle_multiple_delimiters_with_spaces(self):
+        """Handle multiple delimiters that contain spaces."""
+        result = self.calculator.add("//[ ][ | ]\n1 2 | 3")
+        assert result == 6
+    
+    def test_add_should_handle_multiple_delimiters_with_numbers_and_negatives(self):
+        """Handle multiple delimiters with numbers and negative validation."""
+        with pytest.raises(NegativeNumberException):
+            self.calculator.add("//[123][456]\n1123-2456-3")
+    
+    def test_add_should_handle_four_long_delimiters(self):
+        """Handle four different long delimiters."""
+        result = self.calculator.add("//[FIRST][SECOND][THIRD][FOURTH]\n1FIRST2SECOND3THIRD4FOURTH5")
+        assert result == 15
