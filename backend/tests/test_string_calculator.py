@@ -7,6 +7,7 @@ Author: Rakshith Vikramraj
 
 import pytest
 from app.string_calculator import StringCalculator
+from app.exceptions import NegativeNumberException
 
 
 class TestStringCalculator:
@@ -119,3 +120,22 @@ class TestStringCalculator:
         """Handle delimiters with special regex characters."""
         result = self.calculator.add("//[.]\n1.2.3")
         assert result == 6
+
+    # =============================================================================
+    # ITERATION 5: Negative Number Validation
+    # =============================================================================
+    
+    def test_add_should_raise_exception_for_negative_numbers(self):
+        """Negative numbers should raise NegativeNumberException."""
+        with pytest.raises(NegativeNumberException):
+            self.calculator.add("-1,2,3")
+    
+    def test_add_should_raise_exception_for_multiple_negative_numbers(self):
+        """Multiple negative numbers should raise NegativeNumberException."""
+        with pytest.raises(NegativeNumberException):
+            self.calculator.add("1,-2,-3,4")
+    
+    def test_add_should_raise_exception_for_negative_numbers_with_custom_delimiter(self):
+        """Negative numbers with custom delimiter should raise NegativeNumberException."""
+        with pytest.raises(NegativeNumberException):
+            self.calculator.add("//[;]\n-1;2;-3")
