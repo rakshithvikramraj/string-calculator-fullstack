@@ -67,7 +67,11 @@ class StringCalculator:
         delimiter_line = numbers[len(self.CUSTOM_DELIMITER_PREFIX):delimiter_end]
         numbers_to_process = numbers[delimiter_end + 1:]
         
-        if self._is_bracket_notation(delimiter_line):
+        # Check for multiple delimiters: [delim1][delim2][delim3]...
+        if self._has_multiple_delimiters(delimiter_line):
+            delimiter_pattern = self._build_multiple_delimiter_pattern(delimiter_line)
+            return delimiter_pattern, numbers_to_process
+        elif self._is_bracket_notation(delimiter_line):
             custom_delimiter = delimiter_line[1:-1]  # Remove brackets
         else:
             custom_delimiter = delimiter_line
@@ -75,6 +79,32 @@ class StringCalculator:
         # Escape special regex characters for safe splitting
         escaped_delimiter = re.escape(custom_delimiter)
         return escaped_delimiter, numbers_to_process
+    
+    def _has_multiple_delimiters(self, delimiter_line: str) -> bool:
+        """Check if delimiter line contains multiple bracket notations."""
+        return delimiter_line.count('[') > 1 and delimiter_line.count(']') > 1
+    
+    def _build_multiple_delimiter_pattern(self, delimiter_line: str) -> str:
+        """Build a regex pattern for multiple delimiters."""
+        delimiters = []
+        start = 0
+        
+        while start < len(delimiter_line):
+            open_bracket = delimiter_line.find('[', start)
+            if open_bracket == -1:
+                break
+            
+            close_bracket = delimiter_line.find(']', open_bracket)
+            if close_bracket == -1:
+                break
+            
+            delimiter = delimiter_line[open_bracket + 1:close_bracket]
+            escaped_delimiter = re.escape(delimiter)
+            delimiters.append(escaped_delimiter)
+            start = close_bracket + 1
+        
+        # Create alternation pattern: (delim1|delim2|delim3)
+        return '(' + '|'.join(delimiters) + ')'
     
     def _is_bracket_notation(self, delimiter_line: str) -> bool:
         """Check if delimiter uses bracket notation [delimiter]."""
@@ -98,7 +128,7 @@ class StringCalculator:
         """Parse string list into integers, filtering out empty strings and numbers >= 1000."""
         parsed_numbers = []
         for num_str in number_list:
-            if self._is_valid_number_string(num_str):
+            if self._is_valid_number_string(num_str) and self._is_numeric(num_str):
                 num = int(num_str.strip())
                 if num < self.MAX_ALLOWED_NUMBER:
                     parsed_numbers.append(num)
@@ -107,6 +137,14 @@ class StringCalculator:
     def _is_valid_number_string(self, num_str: str) -> bool:
         """Check if a string represents a valid number."""
         return num_str and num_str.strip()
+    
+    def _is_numeric(self, num_str: str) -> bool:
+        """Check if a string represents a valid integer."""
+        try:
+            int(num_str.strip())
+            return True
+        except ValueError:
+            return False
     
     def _sum_numbers(self, numbers: List[int]) -> int:
         """Sum all numbers in the list."""
