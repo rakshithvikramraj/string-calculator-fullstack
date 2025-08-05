@@ -20,5 +20,14 @@ class StringCalculator:
         Returns:
             The sum of all valid numbers in the string
         """
-        # Minimal implementation to pass initial tests
-        return 0
+        if not numbers:
+            return 0
+        
+        # Split by comma and sum the numbers
+        number_list = numbers.split(',')
+        total = 0
+        for num_str in number_list:
+            if num_str.strip():
+                total += int(num_str.strip())
+        
+        return total
