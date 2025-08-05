@@ -23,8 +23,9 @@ class StringCalculator:
         if not numbers:
             return 0
         
-        # Split by comma and sum the numbers
-        number_list = numbers.split(',')
+        # Replace newlines with commas, then split by comma
+        normalized_numbers = numbers.replace('\n', ',')
+        number_list = normalized_numbers.split(',')
         total = 0
         for num_str in number_list:
             if num_str.strip():
