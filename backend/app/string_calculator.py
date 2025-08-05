@@ -9,6 +9,8 @@ Version: 1.0
 import re
 from typing import List, Tuple
 
+from .exceptions import NegativeNumberException
+
 
 class StringCalculator:
     """String Calculator implementation with TDD approach following SOLID principles."""
@@ -33,6 +35,8 @@ class StringCalculator:
         delimiter, numbers_to_process = self._parse_delimiter(numbers)
         number_list = self._split_numbers(numbers_to_process, delimiter)
         parsed_numbers = self._parse_numbers(number_list)
+        
+        self._validate_negative_numbers(parsed_numbers)
         
         return self._sum_numbers(parsed_numbers)
     
@@ -104,3 +108,9 @@ class StringCalculator:
     def _sum_numbers(self, numbers: List[int]) -> int:
         """Sum all numbers in the list."""
         return sum(numbers)
+    
+    def _validate_negative_numbers(self, numbers: List[int]) -> None:
+        """Raise NegativeNumberException if any negative numbers are found."""
+        negative_numbers = [num for num in numbers if num < 0]
+        if negative_numbers:
+            raise NegativeNumberException(negative_numbers)
