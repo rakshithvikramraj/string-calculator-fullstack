@@ -66,3 +66,22 @@ class TestStringCalculator:
         """Handle many comma-separated numbers."""
         result = self.calculator.add("1,2,3,4,5,6,7,8,9,10")
         assert result == 55
+    
+    # =============================================================================
+    # ITERATION 3: Newline Delimiters
+    # =============================================================================
+    
+    def test_add_should_handle_newlines_between_numbers(self):
+        """Handle newlines mixed with commas as delimiters."""
+        result = self.calculator.add("1\n2,3")
+        assert result == 6
+    
+    def test_add_should_handle_only_newlines(self):
+        """Handle only newlines as delimiters."""
+        result = self.calculator.add("1\n2\n3")
+        assert result == 6
+    
+    def test_add_should_handle_mixed_delimiters(self):
+        """Handle complex mixed comma and newline delimiters."""
+        result = self.calculator.add("1,2\n3,4\n5")
+        assert result == 15
