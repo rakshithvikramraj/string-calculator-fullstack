@@ -177,3 +177,32 @@ class TestStringCalculator:
         """Handle delimiters that contain numbers."""
         result = self.calculator.add("//[12]\n112212312")
         assert result == 6  # "112212312" split by "12" -> ["1", "2", "3", ""] = 1+2+3 = 6
+
+    # =============================================================================
+    # ITERATION 8: Multiple Delimiters
+    # =============================================================================
+    
+    def test_add_should_handle_multiple_delimiters(self):
+        """Handle multiple delimiters specified as //[delim1][delim2]\\n."""
+        result = self.calculator.add("//[*][%]\n1*2%3")
+        assert result == 6
+    
+    def test_add_should_handle_multiple_delimiters_with_more_numbers(self):
+        """Handle multiple delimiters with extended usage."""
+        result = self.calculator.add("//[*][%]\n1*2%3*4%5")
+        assert result == 15
+    
+    def test_add_should_handle_three_delimiters(self):
+        """Handle three different delimiters."""
+        result = self.calculator.add("//[*][%][#]\n1*2%3#4")
+        assert result == 10
+    
+    def test_add_should_handle_multiple_multi_character_delimiters(self):
+        """Handle multiple multi-character delimiters."""
+        result = self.calculator.add("//[***][%%%]\n1***2%%%3")
+        assert result == 6
+    
+    def test_add_should_handle_multiple_delimiters_with_complex_patterns(self):
+        """Handle multiple delimiters with complex patterns."""
+        result = self.calculator.add("//[abc][xyz]\n1abc2xyz3abc4")
+        assert result == 10
