@@ -163,3 +163,17 @@ class TestStringCalculator:
         """Large numbers with complex delimiter should be ignored."""
         result = self.calculator.add("//[***]\n1***1000***2***5000***3")
         assert result == 6
+
+    # =============================================================================
+    # ITERATION 7: Multi-Character Delimiters
+    # =============================================================================
+    
+    def test_add_should_handle_very_long_delimiter(self):
+        """Handle very long multi-character delimiters."""
+        result = self.calculator.add("//[DELIMITER]\n1DELIMITER2DELIMITER3")
+        assert result == 6
+    
+    def test_add_should_handle_delimiter_with_numbers_correctly(self):
+        """Handle delimiters that contain numbers."""
+        result = self.calculator.add("//[12]\n112212312")
+        assert result == 6  # "112212312" split by "12" -> ["1", "2", "3", ""] = 1+2+3 = 6
