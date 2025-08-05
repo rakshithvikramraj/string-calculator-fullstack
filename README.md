@@ -23,15 +23,13 @@
 - [✨ Features](#-features)
 - [🏗️ Architecture](#️-architecture)
 - [🚀 Quick Start](#-quick-start)
+- [🛠️ Makefile Commands](#️-makefile-commands)
 - [🧪 Testing](#-testing)
 - [📚 API Documentation](#-api-documentation)
 - [🎨 Frontend UI](#-frontend-ui)
 - [🔧 Development](#-development)
 - [📊 TDD Implementation](#-tdd-implementation)
 - [🌟 Code Quality](#-code-quality)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
-
 ---
 
 ## 🎯 Project Overview
@@ -143,8 +141,30 @@ graph TB
 - 📦 **Node.js 18+** 
 - 🎯 **npm/yarn**
 - 🔧 **Git**
+- 🛠️ **Make** (for automated commands)
 
-### ⚡ Installation & Setup
+### ⚡ Super Quick Start (Recommended)
+
+Using our comprehensive **Makefile** for the fastest setup:
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd StringCalculator
+
+# Complete setup and start both servers
+make setup
+make dev
+```
+
+🎉 **That's it!** Both backend and frontend will start automatically:
+- 🌐 **Backend**: `http://localhost:8000` 
+- 🎨 **Frontend**: `http://localhost:5173`
+- 📖 **API Docs**: `http://localhost:8000/docs`
+
+### 🔧 Manual Setup (Alternative)
+
+If you prefer manual setup or don't have Make installed:
 
 #### 1️⃣ Clone the Repository
 ```bash
@@ -154,36 +174,132 @@ cd StringCalculator
 
 #### 2️⃣ Backend Setup
 ```bash
-# Navigate to backend directory
+# Create virtual environment
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+# Install dependencies
+pip install fastapi uvicorn httpx pytest pytest-asyncio
+
+# Start backend server
 cd backend
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Run the FastAPI server
 uvicorn app.main:app --reload
 ```
 
-🌐 **Backend will be available at:** `http://localhost:8000`
-📖 **API Documentation:** `http://localhost:8000/docs`
-
 #### 3️⃣ Frontend Setup
 ```bash
-# Navigate to frontend directory (in a new terminal)
+# In a new terminal, navigate to frontend
 cd frontend
 
-# Install Node.js dependencies
+# Install dependencies
 npm install
 
-# Start the development server
+# Start development server
 npm run dev
 ```
-
-🎨 **Frontend will be available at:** `http://localhost:5173`
 
 ### 🎉 You're Ready!
 
 Open your browser and navigate to `http://localhost:5173` to see the beautiful String Calculator in action! 🎊
+
+---
+
+## 🛠️ Makefile Commands
+
+This project includes a comprehensive **Makefile** that automates all development tasks. Here's your complete command reference:
+
+### 🚀 Main Development Commands
+
+| Command | Description | What It Does |
+|---------|-------------|--------------|
+| `make dev` | 🚀 Start both backend and frontend | Runs both servers simultaneously |
+| `make setup` | 🛠️ Complete project setup | Installs all dependencies |
+| `make install` | 📦 Install all dependencies | Backend + frontend packages |
+| `make test` | 🧪 Run all tests | Backend + frontend test suites |
+| `make help` | 📚 Show all commands | Display this help menu |
+
+### 🐍 Backend Commands
+
+| Command | Description | Details |
+|---------|-------------|---------|
+| `make dev-backend` | 🐍 Start FastAPI server | Runs on `http://localhost:8000` |
+| `make test-backend` | 🧪 Run backend tests | 53 comprehensive tests |
+| `make test-backend-coverage` | 📊 Backend tests with coverage | HTML coverage report |
+| `make install-backend` | 📦 Install Python dependencies | Sets up virtual environment |
+| `make lint-backend` | 🔍 Lint Python code | Flake8 code quality checks |
+| `make format-backend` | 🎨 Format Python code | Black + isort formatting |
+
+### ⚛️ Frontend Commands
+
+| Command | Description | Details |
+|---------|-------------|---------|
+| `make dev-frontend` | ⚛️ Start React server | Runs on `http://localhost:5173` |
+| `make test-frontend` | 🧪 Run frontend tests | 6 comprehensive component tests |
+| `make test-frontend-ui` | 🎮 Interactive test UI | Vitest UI for debugging |
+| `make test-frontend-coverage` | 📊 Frontend coverage report | Detailed coverage analysis |
+| `make install-frontend` | 📦 Install Node dependencies | npm install automation |
+| `make build-frontend` | 🏗️ Production build | Optimized build for deployment |
+| `make lint-frontend` | 🔍 Lint TypeScript/React | ESLint code quality |
+| `make preview-frontend` | 👀 Preview production build | Test production build locally |
+
+### 🧪 Testing & Quality Commands
+
+| Command | Description | Use Case |
+|---------|-------------|----------|
+| `make test` | 🧪 Run all tests | Full test suite (59 tests) |
+| `make test-coverage` | 📊 All tests with coverage | Complete coverage reports |
+| `make lint` | 🔍 Lint all code | Backend + frontend linting |
+| `make format` | 🎨 Format all code | Consistent code formatting |
+| `make ci` | 🔄 CI workflow | Test + lint + build pipeline |
+
+### 🔧 Utility Commands
+
+| Command | Description | When to Use |
+|---------|-------------|-------------|
+| `make status` | 📊 Show project status | Check environment setup |
+| `make info` | ℹ️ Project information | Overview and quick help |
+| `make check-deps` | 🔍 Check dependencies | Verify installations |
+| `make clean` | 🧹 Clean build artifacts | Remove cache/build files |
+| `make clean-all` | 🧹 Clean everything | Reset to fresh state |
+| `make stop` | 🛑 Stop all servers | Kill running processes |
+
+### 🎯 Quick Workflows
+
+| Command | Description | Perfect For |
+|---------|-------------|-------------|
+| `make quick-start` | ⚡ Setup + start development | New developers |
+| `make demo` | 🎪 Demo the application | Presentations/interviews |
+| `make dev-with-cleanup` | 🚀 Dev with auto-cleanup | Clean development sessions |
+
+### 💡 Usage Examples
+
+```bash
+# 🚀 Start development (most common)
+make dev
+
+# 🧪 Run tests before committing
+make test
+
+# 🎨 Format code before PR
+make format
+
+# 📊 Check project status
+make status
+
+# 🛑 Stop everything
+make stop
+
+# 🧹 Clean up before fresh start
+make clean-all && make setup
+```
+
+### 🎯 Pro Tips
+
+- **🔄 Parallel Execution**: `make dev` runs both servers simultaneously
+- **🎨 Auto-formatting**: `make format` ensures consistent code style
+- **📊 Coverage Reports**: Use `make test-coverage` for detailed analysis
+- **🛑 Clean Shutdown**: Always use `make stop` to properly terminate servers
+- **⚡ Quick Demo**: Use `make demo` for presentations
 
 ---
 
@@ -435,37 +551,6 @@ This project demonstrates **strict TDD methodology** with complete RED-GREEN-REF
 - **⚛️ TypeScript**: Strict mode, explicit types, JSDoc
 - **🎨 CSS**: BEM methodology, responsive design
 - **📚 Documentation**: Comprehensive inline and external docs
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how you can help:
-
-### 🚀 Getting Started
-
-1. 🍴 **Fork** the repository
-2. 🌿 **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. 🔴 **Write tests** for your feature (TDD!)
-4. ✅ **Implement** the feature
-5. 🧪 **Ensure all tests pass**
-6. 💾 **Commit** your changes (`git commit -m 'Add amazing feature'`)
-7. 📤 **Push** to the branch (`git push origin feature/amazing-feature`)
-8. 🎯 **Open** a Pull Request
-
-### 📋 Contribution Guidelines
-
-- ✅ **Follow TDD**: Write tests first
-- 🎨 **Code Style**: Follow existing conventions
-- 📝 **Documentation**: Update docs for new features
-- 🧪 **Test Coverage**: Maintain 100% coverage
-- 💬 **Clear Commits**: Descriptive commit messages
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
 ---
 
