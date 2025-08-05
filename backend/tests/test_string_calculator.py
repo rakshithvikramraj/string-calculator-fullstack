@@ -139,3 +139,27 @@ class TestStringCalculator:
         """Negative numbers with custom delimiter should raise NegativeNumberException."""
         with pytest.raises(NegativeNumberException):
             self.calculator.add("//[;]\n-1;2;-3")
+    
+    # =============================================================================
+    # ITERATION 6: Number Filtering (>= 1000)
+    # =============================================================================
+    
+    def test_add_should_ignore_numbers_bigger_than_1000(self):
+        """Numbers >= 1000 should be ignored in sum calculation."""
+        result = self.calculator.add("1,1000,2")
+        assert result == 3
+    
+    def test_add_should_ignore_multiple_numbers_bigger_than_1000(self):
+        """Multiple numbers >= 1000 should be ignored."""
+        result = self.calculator.add("1,1000,2,2000,3")
+        assert result == 6
+    
+    def test_add_should_ignore_large_numbers_with_custom_delimiter(self):
+        """Large numbers with custom delimiter should be ignored."""
+        result = self.calculator.add("//[;]\n1;1000;2;3000;3")
+        assert result == 6
+    
+    def test_add_should_ignore_large_numbers_with_complex_delimiter(self):
+        """Large numbers with complex delimiter should be ignored."""
+        result = self.calculator.add("//[***]\n1***1000***2***5000***3")
+        assert result == 6
